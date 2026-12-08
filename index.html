@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYPERİON V1 — Gelişmiş Yük &amp; Stres Testi Aracı | socconcoffin</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #0e131d;
+      --surface-2: #141b29;
+      --border: #232d42;
+      --text: #eef2f7;
+      --muted: #8c98b0;
+      --accent: #00e5ff;
+      --accent-2: #ff3b5c;
+      --ok: #19e68c;
+      --warn: #ffb020;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(255, 59, 92, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 9, 14, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+      max-width: 60ch;
+    }
+
+    .dev-credit {
+      color: var(--text);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .dev-credit strong {
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #041016;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .terminal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .terminal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots i {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2f3b54;
+    }
+
+    .terminal-body {
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #c9d4ea;
+      min-height: 250px;
+      white-space: pre-wrap;
+    }
+
+    .tag-ok { color: var(--ok); }
+    .tag-acc { color: var(--accent); }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .video-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+
+    .code-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .dev-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.07), rgba(20, 27, 41, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 880px) {
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>HYPERİON V1</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#kiyas">Performans</a>
+        <a href="#video">Tanıtım Videosu</a>
+        <a href="#kullanim">Kullanım</a>
+        <a href="#bug-bildir">Bug Bildir</a>
+        <a href="#gelistirici">Geliştirici</a>
+        <a href="#lisans">MIT Lisansı</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <div class="badge">GELİŞMİŞ YÜK &amp; STRES TESTİ ARACI • RUST • MİT</div>
+        <h1>Gelişmiş Yük Testi ve <span>Stres Analizi</span></h1>
+        <p>
+          <strong>HYPERİON V1</strong>, yüksek eşzamanlı bağlantı kapasitesi, saniyelik darboğaz/düşüş
+          sinyalleri, HDR histogram gecikme ölçümü (p50, p95, p99) ve yerel akıllı teşhis
+          raporlaması sunan gelişmiş bir açık kaynaklı HTTP/HTTPS yük ve stres testi aracıdır.
+          Harici yapay zeka API bağımlılığı yoktur.
+        </p>
+        <p class="dev-credit">
+          Geliştirici: <strong>socconcoffin</strong> (<code>SocconCoffin99</code>) — Rust ile yüksek performans ve net telemetri odağında geliştirildi.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#video">Tanıtım Videosu</a>
+          <a class="btn btn-ghost" href="#bug-bildir">Bug Bildir</a>
+          <a class="btn btn-ghost" href="#lisans">MIT Lisansı</a>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-top">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>hyperion-v1 -- canlı telemetri</span>
+          <span class="tag-ok">AKTİF</span>
+        </div>
+        <div class="terminal-body" id="live-console"></div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="container">
+      <div class="section-head">
+        <h2>Gelişmiş Yük Testi Yetenekleri</h2>
+        <p>
+          HYPERİON V1; tek noktadan ham istek göndermek yerine bağlantı davranışını, gecikme
+          dağılımını ve sunucu/proxy kopmalarını saniye bazında izleyen gelişmiş bir test motoru olarak kurgulandı.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Tokio + Hyper + Mimalloc</h3>
+          <p>Asenkron I/O ve özel bellek ayırıcı ile düşük bellek ayak izi ve yüksek eşzamanlı bağlantı kapasitesi.</p>
+        </div>
+        <div class="card">
+          <h3>Saniyelik Düşüş &amp; Reset Tespiti</h3>
+          <p>Her saniye hız düşüşlerini, bağlantı kopmalarını ve p99 sıçramalarını anlık işaretler.</p>
+        </div>
+        <div class="card">
+          <h3>Yerel Akıllı Analiz</h3>
+          <p>Sunucu/proxy reset, kuyruk gecikmesi veya zaman aşımı eğilimlerini harici servis kullanmadan yerel olarak özetler.</p>
+        </div>
+        <div class="card">
+          <h3>Esnek İstek &amp; Aşama Desteği</h3>
+          <p>Özel başlıklar (-H), satır içi veya dosya gövdesi (--body / --body-file), yol geçersiz kılma (--path) ve --stages desteği.</p>
+        </div>
+        <div class="card">
+          <h3>Kayıpsız Erken Çıkış (Ctrl+C)</h3>
+          <p>Test ortasında Ctrl+C ile durdurulduğunda bile toplanan metrikleri ve raporu eksiksiz teslim eder.</p>
+        </div>
+        <div class="card">
+          <h3>JSON / CSV Çıktısı &amp; TLS Seçenekleri</h3>
+          <p>tokio-rustls + webpki-roots tabanlı TLS bağlantısı, --insecure seçeneği ve otomasyon için yapılandırılmış dışa aktarım.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kiyas" class="container">
+      <div class="section-head">
+        <h2>Performans ve Hız Odağı</h2>
+        <p>Locust ve JMeter gibi ağır çalışma zamanlarına karşı saf asenkron Rust hızı.</p>
+      </div>
+      <div class="dev-box">
+        <div>
+          <div class="badge" style="margin-bottom: 10px;">RUST ASENKRON ÇEKİRDEK • HEDEF: 50.000+ REQ/S</div>
+          <h3>LOCUST &amp; JMETER GERİDE KALDI — SIRADA ZİRVE</h3>
+          <p style="color: var(--muted); max-width: 64ch; margin-top: 8px;">
+            Python tabanlı tek süreç darboğazları ve ağır JVM iş parçacıkları yerine
+            <strong>tokio + hyper + mimalloc</strong> mimarisiyle düşük bellek tüketimi ve
+            yüksek eşzamanlı istek kapasitesi sunar. Geliştirici: <strong>socconcoffin</strong>.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="#kullanim">Test Komutlarını Gör</a>
+      </div>
+    </section>
+
+    <section id="video" class="container">
+      <div class="section-head">
+        <h2>Tanıtım Videosu</h2>
+        <p>HYPERION V1 tanıtım ve stres testi kurgu videosu.</p>
+      </div>
+      <div class="video-box">
+        <div class="video-frame" id="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/YqTJ0mdMcBw"
+            title="Hyperion Loader Test Tool"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="video-actions">
+          <span style="color: var(--muted); font-size: 0.9rem;">
+            Kanal: <strong>@SOCCONCOFFİN</strong> • Geliştirici: <strong>socconcoffin</strong>
+          </span>
+          <a class="btn btn-primary" href="https://www.youtube.com/watch?v=YqTJ0mdMcBw" target="_blank" rel="noopener">
+            YouTube'da İzle
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kullanim" class="container">
+      <div class="section-head">
+        <h2>Derleme ve Komut Örnekleri</h2>
+        <p>Doğal hedef ayrıştırma, -s / -d süre takma adları ve stress alt komutu ile hızlı kullanım.</p>
+      </div>
+      <div class="code-box">
+        <div class="code-row">
+          <code>cargo build --release --offline</code>
+          <button class="copy-btn" data-copy="cargo build --release --offline">Kopyala</button>
+        </div>
+        <div class="code-row">
+          <code>target/release/hyperion-v1 http://127.0.0.1:8080/ --method get -c 128 -s 10</code>
+          <button class="copy-btn" data-copy="target/release/hyperion-v1 http://127.0.0.1:8080/ --method get -c 128 -s 10">Kopyala</button>
+        </div>
+        <div class="code-row">
+          <code>target/release/hyperion-v1 stress https://hedef-sistem.test -c 128 -d 15 --json-out rapor.json</code>
+          <button class="copy-btn" data-copy="target/release/hyperion-v1 stress https://hedef-sistem.test -c 128 -d 15 --json-out rapor.json">Kopyala</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="bug-bildir" class="container">
+      <div class="section-head">
+        <h2>Bug Bildirme</h2>
+        <p>Karşılaştığınız hataları, beklenmeyen çıktıları veya platform sorunlarını doğrudan bildirin.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Hata Raporu Oluştur</h3>
+          <p>Formu doldurup doğrudan e-posta istemcinizi açabilir veya raporu tek tıkla kopyalayabilirsiniz.</p>
+          <form id="bug-form" class="form-grid">
+            <input class="input" id="bug-title" type="text" placeholder="Kısa başlık (ör. -c 128 üzerinde yüksek err)" required />
+            <input class="input" id="bug-env" type="text" placeholder="İşletim sistemi &amp; komut (ör. Linux / Windows, -c 64 -s 10)" required />
+            <textarea class="textarea" id="bug-desc" placeholder="Ne oldu, ne bekliyordunuz, çıktı/log nasıl göründü?" required></textarea>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">E-posta ile Gönder</button>
+              <button type="button" id="copy-bug-btn" class="btn btn-ghost">Raporu Kopyala</button>
+            </div>
+            <div class="status-note" id="bug-status"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Doğrudan İletişim &amp; Kanallar</h3>
+          <p>
+            Hata bildirimleri ve geri dönüşler için doğrudan e-posta veya sosyal kanallar üzerinden ulaşabilirsiniz:
+          </p>
+          <div class="code-box" style="margin-top: 14px;">
+            <div class="code-row">
+              <code>socconcoffin@gmail.com</code>
+              <button class="copy-btn" data-copy="socconcoffin@gmail.com">Kopyala</button>
+            </div>
+          </div>
+          <div class="social-links">
+            <a class="btn btn-ghost" href="https://www.youtube.com/@SOCCONCOFF%C4%B0N" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/socconcoffin/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn-ghost" href="https://github.com/SocconCoffin99" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gelistirici" class="container">
+      <div class="section-head">
+        <h2>Geliştirici</h2>
+        <p>HYPERİON V1 gelişmiş yük testi aracının geliştiricisi ve proje kanalları.</p>
+      </div>
+      <div class="dev-box">
+        <div>
+          <h3>socconcoffin (SocconCoffin99)</h3>
+          <p style="color: var(--muted); max-width: 64ch; margin-top: 6px;">
+            Geliştirici <strong>socconcoffin</strong> tarafından Rust, Python, C/C++ ve ağ/performans
+            analizi odağında geliştirilen <strong>HYPERİON V1</strong>, yüksek eşzamanlı yük ve stres
+            testlerini yerel akıllı analiz ile birleştiren açık kaynaklı bir araçtır (MIT Lisansı).
+          </p>
+          <div class="social-links">
+            <a class="btn btn-ghost" href="https://www.youtube.com/@SOCCONCOFF%C4%B0N" target="_blank" rel="noopener">YouTube (@SOCCONCOFFİN)</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/socconcoffin/" target="_blank" rel="noopener">Instagram (@socconcoffin)</a>
+            <a class="btn btn-ghost" href="mailto:socconcoffin@gmail.com">socconcoffin@gmail.com</a>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/SocconCoffin99" target="_blank" rel="noopener">
+          github.com/SocconCoffin99
+        </a>
+      </div>
+    </section>
+
+    <section id="lisans" class="container">
+      <div class="section-head">
+        <h2>MIT Lisansı</h2>
+        <p>Özgür kullanım, kopyalama, değiştirme ve dağıtım hakları MIT Lisansı ile güvence altındadır.</p>
+      </div>
+      <div class="card" style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: #c9d4ea; white-space: pre-line;">
+        MIT License
+        Copyright (c) 2026 socconcoffin
+
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+
+        The above copyright notice and this permission notice shall be included in all
+        copies or substantial portions of the Software.
+
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>HYPERİON V1 • Gelişmiş Yük Testi Aracı • Geliştirici: socconcoffin • MIT License • socconcoffin@gmail.com</span>
+      <span>Yalnızca kendi sistemlerinizde veya açık yetki verilmiş ortamlarda kullanın.</span>
+    </div>
+  </footer>
+
+  <script>
+    const consoleEl = document.getElementById("live-console");
+    const frames = [
+      "[canli 1sn | c:64] hız: 1420/s | 2xx: 1418 | 5xx: 0 | err: 2 | to: 0 | p50/p95/p99: 18.4/42.1/64.0ms",
+      "[canli 2sn | c:64] hız: 1685/s | 2xx: 1685 | 5xx: 0 | err: 0 | to: 0 | p50/p95/p99: 16.9/38.7/58.2ms",
+      "[canli 3sn | c:64] hız: 1590/s | 2xx: 1584 | 5xx: 0 | err: 6 | to: 0 | p50/p95/p99: 21.3/54.9/92.4ms",
+      "--- AKILLI ANALİZ ---",
+      "Durum: Düşük hata oranı, kararlı gecikme dağılımı ve kayıpsız telemetri akışı."
+    ];
+
+    let idx = 0;
+    let lines = [];
+
+    function renderFrame() {
+      if (idx < frames.length) {
+        lines.push(frames[idx]);
+        idx += 1;
+      } else {
+        lines = [frames[0]];
+        idx = 1;
+      }
+      consoleEl.innerHTML = lines
+        .map((line) => {
+          if (line.includes("AKILLI ANALİZ")) return `<span class="tag-acc">${line}</span>`;
+          if (line.includes("5xx: 0")) return `<span class="tag-ok">${line}</span>`;
+          return line;
+        })
+        .join("\n");
+    }
+
+    renderFrame();
+    setInterval(renderFrame, 1100);
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy") || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = "Kopyalandı";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1200);
+        } catch (_) {
+          btn.textContent = "Seçin";
+        }
+      });
+    });
+
+    const bugForm = document.getElementById("bug-form");
+    const bugStatus = document.getElementById("bug-status");
+    const copyBugBtn = document.getElementById("copy-bug-btn");
+
+    function buildBugReport() {
+      const title = document.getElementById("bug-title").value.trim();
+      const env = document.getElementById("bug-env").value.trim();
+      const desc = document.getElementById("bug-desc").value.trim();
+      return [
+        "Proje: HYPERION V1 (Gelişmiş Yük Testi Aracı)",
+        "Geliştirici: socconcoffin",
+        `Başlık: ${title || "-"}`,
+        `Ortam / Komut: ${env || "-"}`,
+        `Açıklama:\n${desc || "-"}`
+      ].join("\n\n");
+    }
+
+    if (bugForm) {
+      bugForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("bug-title").value.trim() || "HYPERION V1 Bug Raporu";
+        const body = buildBugReport();
+        const mailtoUrl = `mailto:socconcoffin@gmail.com?subject=${encodeURIComponent("[HYPERION V1 BUG] " + title)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailtoUrl;
+        if (bugStatus) {
+          bugStatus.textContent = "E-posta istemcisi açılıyor (socconcoffin@gmail.com).";
+        }
+      });
+    }
+
+    if (copyBugBtn) {
+      copyBugBtn.addEventListener("click", async () => {
+        const body = buildBugReport();
+        try {
+          await navigator.clipboard.writeText(body);
+          if (bugStatus) {
+            bugStatus.textContent = "Bug raporu panoya kopyalandı.";
+          }
+        } catch (_) {
+          if (bugStatus) {
+            bugStatus.textContent = "Kopyalama başarısız oldu; metni manuel seçebilirsiniz.";
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
